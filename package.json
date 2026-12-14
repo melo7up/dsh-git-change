@@ -31,13 +31,15 @@
     "./client": {
       "default": "./client.js"
     },
+    "./icon": "./icon.svg",
     "./package.json": "./package.json"
   },
   "files": [
     "index.js",
     "client.js",
     "git.js",
-    "cordis.patch.yml"
+    "cordis.patch.yml",
+    "icon.svg"
   ],
   "dsh": {
     "manifestVersion": 1,

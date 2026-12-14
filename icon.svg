@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+  <path d="M11 10.5V25.5M11 17A13.5 4.5 0 0 0 24.5 12.5" stroke="url(#git-change-blue)" stroke-width="3"/>
+  <g fill="url(#git-change-blue)">
+    <circle cx="11" cy="10.5" r="3.5"/>
+    <circle cx="11" cy="25.5" r="3.5"/>
+    <circle cx="24.5" cy="12.5" r="3.5"/>
+  </g>
+  <path d="M20.1 21.6H25.9M23 18.7V24.5" stroke="#2EA043" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M20.1 28.2H25.9" stroke="#E5534B" stroke-width="2.2" stroke-linecap="round"/>
+  <defs>
+    <linearGradient id="git-change-blue" x1="9" y1="8" x2="15" y2="30" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#86B8F5"/>
+      <stop offset="1" stop-color="#5269E1"/>
+    </linearGradient>
+  </defs>
+</svg>
