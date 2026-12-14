@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Git status badge",
+    "description": "Git status badge in the DSH composer tool row: branch, changed-file count and +added/-deleted lines on hover."
+  }
+}

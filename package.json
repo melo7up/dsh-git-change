@@ -31,6 +31,7 @@
     "./client": {
       "default": "./client.js"
     },
+    "./locale/*.json": "./locale/*.json",
     "./icon": "./icon.svg",
     "./package.json": "./package.json"
   },
@@ -39,7 +40,9 @@
     "client.js",
     "git.js",
     "cordis.patch.yml",
-    "icon.svg"
+    "icon.svg",
+    "locale/en.json",
+    "locale/zh.json"
   ],
   "dsh": {
     "manifestVersion": 1,
