@@ -30,7 +30,20 @@ DSH 插件：在输入框（composer）工具行右端、模型选择器左侧�
 `window.__ModuleLoader__.load({ id, factory })`，且 factory **返回** `module.exports`。
 `id` 必须等于包名。
 
-## 安装（本机已装，走 bundle 通道）
+## 安装
+
+推荐通过 DSH 0.4 原生「自定义插件索引」订阅安装与更新（无需 npm 账号）：
+
+1. 打开 DSH **插件** → 左侧「实验性插件」中开启 **自定义插件索引**。
+2. 切换到顶部 **发现** 标签页 → 点击 **添加索引源** → 粘贴以下地址保存：
+
+```text
+https://github.com/melo7up/dsh-plugins
+```
+
+3. 在列表中找到 **Git 变更角标** 点击安装；后续有新版本时，**发现**页会直接显示 **更新** 按钮。
+
+### 本地开发安装（bundle 通道）
 
 ```bash
 # 1) 包放进 profile 能解析的位置（本地开发用 link 依赖）
@@ -65,9 +78,27 @@ pnpm install
 ## 开发与验证
 
 ```bash
+npm run test:unit               # 单测 + host 半离线验证
 node tools/verify-client.mjs    # 需要 react/react-dom/jsdom（默认从 /tmp/gc-render/node_modules 取）
 node tools/verify-host.mjs      # 可选参数：任意 git 工作区路径，默认 /tmp/gc-test
 ```
+
+### 维护者发布
+
+仓库已配置 `.github/workflows/release.yml`、`tools/release.mjs` 和索引更新脚本 `tools/market-index.mjs`（完全基于 GitHub，无需 npm 账号或额外 Secret）：
+
+```sh
+npm run release                         # patch 递增，如 0.1.0 -> 0.1.1
+npm run release -- minor                # minor 递增，如 0.1.0 -> 0.2.0
+npm run release -- major                # major 递增，如 0.1.0 -> 1.0.0
+npm run release -- 0.1.0 -m "说明"       # 指定版本号与提交信息
+npm run release -- --dry-run            # 仅预览，不修改文件或推送
+npm run release -- --no-push            # 仅本地提交，不推送
+```
+
+推送到 `main` 后：
+- 本地 `release` 脚本会立即把最新提交同步写入独立目录仓库 `melo7up/dsh-plugins` 的 `index.json`。
+- GitHub Actions 会自动运行 `npm run test:unit` 并创建 `vX.Y.Z` tag 与 GitHub Release。
 
 `verify-client.mjs` 复刻 DSH 的加载协议（classic script → `__ModuleLoader__.load` →
 materialize），再用 jsdom + 真实 React 跑一遍挂载与悬停，因此 bundle 的语法/协议错误

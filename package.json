@@ -44,6 +44,11 @@
     "locale/en.json",
     "locale/zh.json"
   ],
+  "scripts": {
+    "test:unit": "node --test test/*.test.mjs && node tools/verify-host.mjs .",
+    "test": "npm run test:unit",
+    "release": "node tools/release.mjs"
+  },
   "dsh": {
     "manifestVersion": 1,
     "bundle": {

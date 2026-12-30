@@ -1,0 +1,69 @@
+name: Release
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Run unit tests
+        run: npm run test:unit
+
+      - name: Read package version
+        id: pkg
+        run: |
+          node --input-type=module <<'EOF'
+          import { appendFileSync, readFileSync } from 'node:fs'
+
+          const pkg = JSON.parse(readFileSync('package.json', 'utf8'))
+          const version = pkg.version
+          const SEMVER_RE = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?$/
+          const match = SEMVER_RE.exec(version)
+          if (!match) {
+            throw new Error(`Invalid version in package.json: ${version}`)
+          }
+          const prerelease = Boolean(match[4])
+          const out = process.env.GITHUB_OUTPUT
+          if (out) {
+            appendFileSync(out, `version=${version}\n`)
+            appendFileSync(out, `prerelease=${prerelease}\n`)
+          }
+          EOF
+
+      - name: Create GitHub tag and release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PKG_VERSION: ${{ steps.pkg.outputs.version }}
+          PKG_PRERELEASE: ${{ steps.pkg.outputs.prerelease }}
+        run: |
+          TAG="v${PKG_VERSION}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists. Skipping."
+            exit 0
+          fi
+          EXTRA_ARGS=()
+          if [ "$PKG_PRERELEASE" = "true" ]; then
+            EXTRA_ARGS+=(--prerelease)
+          fi
+          gh release create "$TAG" --target "$GITHUB_SHA" --title "$TAG" --generate-notes "${EXTRA_ARGS[@]}"
